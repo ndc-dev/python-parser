@@ -4,7 +4,7 @@ NDC Parser for developer
 
 ## Install
 
-pip install ndc_parser
+pip install ndc-parser
 
 ## Sample
 [sample.py](https://github.com/ndc-dev/python-parser/blob/master/sample.py)
@@ -13,5 +13,6 @@ pip install ndc_parser
 [https://github.com/ndc-dev/api](https://github.com/ndc-dev/api)  
 
 ## build
-pip install wheel  
-python setup.py bdist_wheel
+uv build
+
+`dist/` に sdist と wheel が出力される。

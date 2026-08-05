@@ -1,0 +1,36 @@
+[project]
+# PyPI 上のバージョンは 0.1 のまま据え置く。README 経由の long_description や
+# 依存ゼロという構成は setup.py 時代から変えていないので、公開済みの
+# ndc_parser-0.1-py3-none-any.whl と中身が一致する状態を維持している。
+name = "ndc-parser"
+version = "0.1"
+description = "NDC Parser"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE.txt"]
+authors = [{ name = "CALIL Inc.", email = "info@calil.jp" }]
+keywords = ["NDC", "Nippon Decimal Classification", "Parser"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Natural Language :: Japanese",
+    "Programming Language :: Python :: 3",
+    "Topic :: Text Processing :: Markup",
+]
+
+[project.urls]
+Homepage = "https://github.com/ndc-dev/python-parser"
+Repository = "https://github.com/ndc-dev/python-parser"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# zips/（NDC の TTL、約1.9MB）と sample.py は配布物に含めない。
+# sample.py は README から GitHub 上のリンクとして案内している。
+[tool.hatch.build.targets.wheel]
+packages = ["ndc_parser"]
+
+[tool.hatch.build.targets.sdist]
+include = ["ndc_parser", "README.md", "LICENSE.txt"]
